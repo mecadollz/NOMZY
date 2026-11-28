@@ -4,3 +4,8 @@
 4. Supabase > Authentication > URL Configuration: add http://localhost:3000/auth/callback and your live URL.
 5. npm install && npm run dev
 6. To make someone an admin, set role='admin' on their profiles row in the Supabase dashboard (never from the app).
+
+ADMIN SETUP
+7. Run supabase/admin.sql in the SQL editor (after schema.sql). It creates products, categories, security rules and the product-images storage bucket.
+8. Create your account on /register, then in Supabase Table Editor > profiles set your row's role to admin.
+9. Log in, then open /admin.

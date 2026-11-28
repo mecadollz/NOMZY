@@ -1,4 +1,4 @@
-export type Product = { id: string; name: string; emoji: string; orig: number; price: number; rating: number; reviews: number; stock: number; category: string };
+export type Product = { id: string; name: string; emoji: string; image?: string; orig: number; price: number; rating: number; reviews: number; stock: number; category: string };
 export const categories = [
  { slug: "phones-tablets", name: "Phones & Tablets", emoji: "📱" },{ slug: "electronics", name: "Electronics", emoji: "📺" },
  { slug: "computers", name: "Computers", emoji: "💻" },{ slug: "fashion", name: "Fashion", emoji: "👗" },
