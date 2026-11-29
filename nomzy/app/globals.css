@@ -15,3 +15,13 @@ button.bg-nomzy,a.bg-nomzy{background:linear-gradient(180deg,color-mix(in srgb,v
 .persp{perspective:1000px}
 .no-scrollbar::-webkit-scrollbar{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.otp-wrap{position:relative;padding:28px 18px;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,rgba(8,10,30,.95),rgba(34,18,70,.9));border:1px solid rgba(255,255,255,.18);
+ box-shadow:0 0 50px color-mix(in srgb,var(--primary) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.25);background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(160deg,rgba(8,10,30,.95),rgba(34,18,70,.9));background-size:24px 24px,24px 24px,auto}
+.otp-wrap::before{content:"";position:absolute;left:0;right:0;top:0;height:40%;background:linear-gradient(transparent,color-mix(in srgb,var(--primary) 40%,transparent),transparent);animation:scan 2.6s linear infinite;pointer-events:none}
+.otp-wrap>*{position:relative}
+@keyframes scan{from{transform:translateY(-120%)}to{transform:translateY(300%)}}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.otp-box{width:2.7rem;height:3.5rem;text-align:center;font-size:1.7rem;font-weight:700;color:#fff;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:14px!important;caret-color:var(--primary);text-shadow:0 0 14px var(--primary);transition:transform .2s,box-shadow .2s,border-color .2s}
+.otp-box:focus{outline:none;border-color:var(--primary)!important;transform:translateY(-4px) scale(1.07);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 30%,transparent),0 0 26px var(--primary)}
+.otp-box.filled{border-color:var(--primary)!important;animation:pop .25s ease-out;box-shadow:0 0 14px color-mix(in srgb,var(--primary) 60%,transparent)}
+@media (max-width:380px){.otp-box{width:2.3rem;height:3rem;font-size:1.4rem}}

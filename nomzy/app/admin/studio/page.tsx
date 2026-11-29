@@ -13,6 +13,10 @@ export default function Studio() {
     if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 2 * 1024 * 1024) return setErr("Logo must be PNG, JPG or WebP, under 2MB");
     const path = `logo-${Date.now()}.${f.type.split("/")[1]}`; const { error } = await sb.storage.from("site-assets").upload(path, f); if (error) return setErr(error.message);
     up("logoUrl", sb.storage.from("site-assets").getPublicUrl(path).data.publicUrl); };
+  const heroImg = async (e: React.ChangeEvent<HTMLInputElement>) => { const f = e.target.files?.[0]; e.target.value = ""; if (!f) return; setErr("");
+    if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 3 * 1024 * 1024) return setErr("Hero image must be PNG, JPG or WebP, under 3MB");
+    const path = `hero-${Date.now()}.${f.type.split("/")[1]}`; const { error } = await sb.storage.from("site-assets").upload(path, f); if (error) return setErr(error.message);
+    up("heroImage", sb.storage.from("site-assets").getPublicUrl(path).data.publicUrl); };
   const save = async () => { setBusy(true); setErr(""); if (s.siteName.trim().length < 2) { setBusy(false); return setErr("Enter a site name"); }
     const { error } = await sb.from("site_settings").upsert({ id: 1, settings: s, updated_at: new Date().toISOString() }); setBusy(false); error ? setErr(error.message) : setMsg("Saved! Your store has been updated."); };
   if (!loaded) return <p>Loading Studio…</p>;
@@ -24,6 +28,7 @@ export default function Studio() {
     <section className={card}><h2 className="font-bold">Brand</h2><div className="mt-3 grid gap-3 sm:grid-cols-2">
       <label className={lab}>Site name<input value={s.siteName} onChange={(e) => up("siteName", e.target.value)} className="mt-1 w-full border px-3 py-2" /></label>
       <label className={lab}>Tagline<input value={s.tagline} onChange={(e) => up("tagline", e.target.value)} className="mt-1 w-full border px-3 py-2" /></label>
+      <label className={lab + " sm:col-span-2"}>WhatsApp number<input value={s.whatsapp} onChange={(e) => up("whatsapp", e.target.value)} placeholder="08137311617" className="mt-1 w-full border px-3 py-2" /></label>
       <label className={lab + " sm:col-span-2"}>Announcement bar text<input value={s.announcement} onChange={(e) => up("announcement", e.target.value)} className="mt-1 w-full border px-3 py-2" /></label>
       <div className="sm:col-span-2"><p className={lab}>Logo (PNG/JPG/WebP, 2MB)</p><div className="mt-1 flex items-center gap-3">{s.logoUrl ? <img src={s.logoUrl} alt="Logo" className="h-12 w-auto rounded bg-white/60 p-1" /> : <span className="text-sm text-gray-500">No logo — the site name is shown</span>}
         <input type="file" accept="image/png,image/jpeg,image/webp" onChange={logo} className="text-sm" />{s.logoUrl && <button onClick={() => up("logoUrl", "")} className="text-sm text-red-600">Remove</button>}</div></div></div></section>
@@ -33,6 +38,7 @@ export default function Studio() {
     <section className={card}><h2 className="font-bold">Glass & shape</h2><div className="mt-3 grid gap-3 sm:grid-cols-3">{range("radius", "Corner roundness", 4, 36)}{range("blur", "Glass blur", 0, 40)}{range("glass", "Glass opacity %", 15, 95)}</div></section>
     <section className={card}><h2 className="font-bold">Homepage layout</h2><div className="mt-3 grid gap-2 sm:grid-cols-2">
       {([["flash", "Flash sales"], ["categories", "Featured categories"], ["recommended", "Recommended for you"], ["top", "Top selling"]] as const).map(([k, n]) => <label key={k} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={s.sections[k]} onChange={(e) => up("sections", { ...s.sections, [k]: e.target.checked })} />Show “{n}”</label>)}</div>
+      <div className="mt-4"><p className="text-sm font-medium">Hero background image (from Higgsfield or anywhere, PNG/JPG/WebP, 3MB)</p><div className="mt-1 flex items-center gap-3">{s.heroImage && <img src={s.heroImage} alt="Hero" className="h-14 w-24 rounded object-cover" />}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={heroImg} className="text-sm" />{s.heroImage && <button onClick={() => up("heroImage", "")} className="text-sm text-red-600">Remove</button>}</div></div>
       <p className="mt-4 text-sm font-medium">Hero banner slides</p>{s.hero.map((h, i) => <div key={i} className="mt-2 grid gap-2 sm:grid-cols-2"><input aria-label={`Slide ${i + 1} title`} value={h.t} onChange={(e) => up("hero", s.hero.map((x, j) => j === i ? { ...x, t: e.target.value } : x))} className="border px-3 py-2" /><input aria-label={`Slide ${i + 1} subtitle`} value={h.s} onChange={(e) => up("hero", s.hero.map((x, j) => j === i ? { ...x, s: e.target.value } : x))} className="border px-3 py-2" /></div>)}</section>
     <section className={card}><h2 className="font-bold">Preview</h2><div className="mt-3 flex flex-wrap items-center gap-3"><button className="rounded bg-nomzy px-5 py-2 font-bold text-white">Add to cart</button><span className="rounded bg-nomzy-soft px-2 py-1 text-sm font-bold text-nomzy-dark">-35%</span><span className="text-xl font-black text-nomzy">{s.siteName}</span><span>The quick brown fox jumps over the lazy dog</span></div></section></div>);
 }

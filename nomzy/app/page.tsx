@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export default async function Home() {
   const [live, s] = await Promise.all([getPublished(), getSettings()]);
   return (<main>
-    <Hero texts={s.hero} />
+    <Hero texts={s.hero} image={s.heroImage} />
     {s.sections.flash && <div id="flash"><FlashSales /></div>}
     {s.sections.categories && <Reveal className="mx-auto mt-6 max-w-7xl px-3"><section className="rounded-lg bg-white p-4"><h2 className="mb-3 text-lg font-bold">Featured Categories</h2>
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">{categories.map((c) => (

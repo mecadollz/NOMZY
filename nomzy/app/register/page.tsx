@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import Field from "@/components/Field";
+import DobPicker from "@/components/DobPicker";
+import OtpInput from "@/components/OtpInput";
 import { dobError, emailError, passwordError, phoneError } from "@/lib/validate";
 export default function Register() {
   const [f, setF] = useState({ name: "", email: "", phone: "", dob: "", gender: "", password: "", confirm: "", terms: false });
@@ -15,21 +17,23 @@ export default function Register() {
     const { error } = await supabase().auth.signUp({ email: f.email, password: f.password, options: { emailRedirectTo: location.origin + "/auth/callback",
       data: { full_name: f.name.trim(), phone: f.phone.replace(/\s/g, ""), dob: f.dob, gender: f.gender } } });
     setBusy(false); if (error) setTop(error.message); else setStep("code"); };
-  const verify = async (e: React.FormEvent) => { e.preventDefault(); setVErr(""); setNote(""); if (!/^\d{6}$/.test(code.trim())) return setVErr("Enter the 6-digit code from your email");
-    setVBusy(true); const { error } = await supabase().auth.verifyOtp({ email: f.email, token: code.trim(), type: "signup" }); setVBusy(false);
+  const verify = async (e?: React.FormEvent, tok?: string) => { e?.preventDefault(); setVErr(""); setNote(""); const t = (tok ?? code).trim(); if (!/^\d{6}$/.test(t)) return setVErr("Enter all 6 digits from your email");
+    setVBusy(true); const { error } = await supabase().auth.verifyOtp({ email: f.email, token: t, type: "signup" }); setVBusy(false);
     if (error) setVErr("That code is wrong or has expired. Request a new one."); else location.href = "/"; };
   const resend = async () => { setVErr(""); const { error } = await supabase().auth.resend({ type: "signup", email: f.email }); error ? setVErr(error.message) : setNote("A new code has been sent."); };
-  if (step === "code") return (<main className="mx-auto my-10 max-w-md rounded-lg bg-white p-6 shadow"><h1 className="text-xl font-bold">Verify your email</h1>
-    <p className="mt-2 text-sm text-gray-600">We sent a 6-digit code to <b>{f.email}</b>. Enter it below.</p>
-    <form onSubmit={verify} noValidate className="mt-4 space-y-3"><Field label="Verification code" inputMode="numeric" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} error={vErr} autoComplete="one-time-code" />
-      {note && <p className="text-sm text-green-700">{note}</p>}<button disabled={vBusy} className="w-full rounded bg-nomzy py-2 font-bold text-white disabled:opacity-60">{vBusy ? "Verifying…" : "Verify and continue"}</button></form>
-    <button onClick={resend} className="mt-3 text-sm text-nomzy">Resend code</button></main>);
+  if (step === "code") return (<main className="mx-auto my-10 max-w-md px-3"><div className="otp-wrap text-center text-white">
+    <p className="text-xs uppercase tracking-[.3em] text-white/60">Secure verification</p><h1 className="mt-1 text-2xl font-bold">Enter your code</h1>
+    <p className="mt-2 text-sm text-white/70">We sent a 6-digit code to <b>{f.email}</b></p>
+    <form onSubmit={verify} className="mt-5"><OtpInput value={code} onChange={(v) => { setCode(v); if (v.length === 6) verify(undefined, v); }} />
+      {vErr && <p role="alert" className="mt-3 text-sm text-red-300">{vErr}</p>}{note && <p className="mt-3 text-sm text-green-300">{note}</p>}
+      <button disabled={vBusy} className="mt-5 w-full rounded bg-nomzy py-2.5 font-bold text-white disabled:opacity-60">{vBusy ? "Verifying…" : "Verify & continue"}</button></form>
+    <button onClick={resend} className="mt-3 text-sm text-white/80 underline">Resend code</button></div></main>);
   return (<main className="mx-auto my-8 max-w-md rounded-lg bg-white p-6 shadow"><h1 className="text-2xl font-bold">Create your NOMZY account</h1>
         <form onSubmit={submit} noValidate className="mt-4 space-y-3">
       <Field label="Full name" value={f.name} onChange={set("name")} error={errs.name} autoComplete="name" />
       <Field label="Email (Gmail or any)" type="email" value={f.email} onChange={set("email")} error={errs.email} autoComplete="email" />
       <Field label="Phone number" type="tel" value={f.phone} onChange={set("phone")} error={errs.phone} placeholder="0803 123 4567" autoComplete="tel" />
-      <Field label="Date of birth (18+)" type="date" value={f.dob} onChange={set("dob")} error={errs.dob} max={new Date().toISOString().slice(0, 10)} />
+      <DobPicker onChange={(v) => setF((x) => ({ ...x, dob: v }))} error={errs.dob} />
       <label className="block text-sm"><span className="font-medium">Gender</span><select value={f.gender} onChange={set("gender")} className="mt-1 w-full rounded border px-3 py-2">
         <option value="">Select…</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select>{errs.gender && <span role="alert" className="text-xs text-red-600">{errs.gender}</span>}</label>
       <Field label="Password" type="password" value={f.password} onChange={set("password")} error={errs.password} autoComplete="new-password" />
