@@ -21,14 +21,14 @@ export default function Register() {
     setVBusy(true); const { error } = await supabase().auth.verifyOtp({ email: f.email, token: t, type: "signup" }); setVBusy(false);
     if (error) setVErr("That code is wrong or has expired. Request a new one."); else location.href = "/"; };
   const resend = async () => { setVErr(""); const { error } = await supabase().auth.resend({ type: "signup", email: f.email }); error ? setVErr(error.message) : setNote("A new code has been sent."); };
-  if (step === "code") return (<main className="w-full max-w-md"><div className="otp-wrap text-center text-white">
+  if (step === "code") return (<main className="mx-auto my-10 max-w-md px-3"><div className="otp-wrap text-center text-white">
     <p className="text-xs uppercase tracking-[.3em] text-white/60">Secure verification</p><h1 className="mt-1 text-2xl font-bold">Enter your code</h1>
     <p className="mt-2 text-sm text-white/70">We sent a 6-digit code to <b>{f.email}</b></p>
     <form onSubmit={verify} className="mt-5"><OtpInput value={code} onChange={(v) => { setCode(v); if (v.length === 6) verify(undefined, v); }} />
       {vErr && <p role="alert" className="mt-3 text-sm text-red-300">{vErr}</p>}{note && <p className="mt-3 text-sm text-green-300">{note}</p>}
       <button disabled={vBusy} className="mt-5 w-full rounded bg-nomzy py-2.5 font-bold text-white disabled:opacity-60">{vBusy ? "Verifying…" : "Verify & continue"}</button></form>
     <button onClick={resend} className="mt-3 text-sm text-white/80 underline">Resend code</button></div></main>);
-  return (<main className="bg-white w-full max-w-md rounded-lg p-6"><h1 className="text-2xl font-bold">Create your NOMZY account</h1>
+  return (<main className="mx-auto my-8 max-w-md rounded-lg bg-white p-6 shadow"><h1 className="text-2xl font-bold">Create your NOMZY account</h1>
         <form onSubmit={submit} noValidate className="mt-4 space-y-3">
       <Field label="Full name" value={f.name} onChange={set("name")} error={errs.name} autoComplete="name" />
       <Field label="Email (Gmail or any)" type="email" value={f.email} onChange={set("email")} error={errs.email} autoComplete="email" />

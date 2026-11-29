@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
-export type Snap = { id: string; name: string; price: number; orig: number; image?: string; category?: string };
+export type Snap = { id: string; name: string; price: number; orig: number; image?: string; emoji: string };
 export type CartItem = Snap & { qty: number };
 type Ctx = { cart: CartItem[]; wish: Snap[]; add: (p: Snap, q?: number) => void; setQty: (id: string, q: number) => void; remove: (id: string) => void; clear: () => void;
   toggleWish: (p: Snap) => void; isWished: (id: string) => boolean; count: number; total: number; wa: string };
