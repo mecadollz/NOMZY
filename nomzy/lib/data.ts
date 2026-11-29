@@ -1,7 +1,7 @@
-export type Product = { id: string; name: string; emoji: string; image?: string; orig: number; price: number; rating: number; reviews: number; stock: number; category: string };
+export type Product = { id: string; name: string; emoji: string; image?: string; images?: string[]; description?: string; variations?: { name: string; options: string[] }[]; categoryName?: string; orig: number; price: number; rating: number; reviews: number; stock: number; category: string };
 export const categories = [
  { slug: "phones-tablets", name: "Phones & Tablets", emoji: "📱" },{ slug: "electronics", name: "Electronics", emoji: "📺" },
- { slug: "computers", name: "Computers", emoji: "💻" },{ slug: "fashion", name: "Fashion", emoji: "👗" },
+ { slug: "computers", name: "Computers", emoji: "💻" },{ slug: "fashion", name: "Fashion", emoji: "👗" },{ slug: "mens-fashion", name: "Men's Fashion", emoji: "👔" },{ slug: "womens-fashion", name: "Women's Fashion", emoji: "👗" },
  { slug: "home-kitchen", name: "Home & Kitchen", emoji: "🍳" },{ slug: "beauty", name: "Beauty & Personal Care", emoji: "💄" },
  { slug: "gaming", name: "Gaming", emoji: "🎮" },{ slug: "supermarket", name: "Supermarket", emoji: "🛒" },
  { slug: "baby", name: "Baby Products", emoji: "🍼" },{ slug: "sports", name: "Sports & Outdoors", emoji: "⚽" },
