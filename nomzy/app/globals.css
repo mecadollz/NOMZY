@@ -1,5 +1,17 @@
 @tailwind base;@tailwind components;@tailwind utilities;
-body{background:#f5f5f5;color:#111}
+:root{--primary:#F68B1E;--ink:#111111;--soft:#FFF4E6;--radius:20px;--blur:24px;--glass:.55;--font:'Inter';--primary-dark:color-mix(in srgb,var(--primary) 72%,black);
+ --bg-image:radial-gradient(60rem 40rem at 8% -10%,color-mix(in srgb,var(--primary) 50%,transparent),transparent 60%),radial-gradient(50rem 36rem at 100% 8%,rgba(125,120,255,.30),transparent 60%),radial-gradient(46rem 36rem at 45% 115%,color-mix(in srgb,var(--primary) 32%,transparent),transparent 60%)}
+:root{--primary-dark:color-mix(in srgb,var(--primary) 72%,black)}
+body{font-family:var(--font),system-ui,sans-serif;color:var(--ink);min-height:100vh;background-color:#f3f0ee;background-image:var(--bg-image);background-attachment:fixed}
+.admin-bg{background-color:#f3f0ee;background-image:var(--bg-image)}
+/* iOS-style liquid glass: every white surface becomes frosted, with a specular edge */
+.bg-white{background:linear-gradient(135deg,rgba(255,255,255,calc(var(--glass) + .15)),rgba(255,255,255,var(--glass)))!important;backdrop-filter:blur(var(--blur)) saturate(190%);-webkit-backdrop-filter:blur(var(--blur)) saturate(190%);
+ border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 32px rgba(30,30,60,.10),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.25),inset 1px 0 0 rgba(255,255,255,.4)}
+.glass-dark{background:rgba(18,18,28,.72);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);border-right:1px solid rgba(255,255,255,.12);box-shadow:inset -1px 0 0 rgba(255,255,255,.06)}
+.rounded-lg{border-radius:var(--radius)}.rounded{border-radius:calc(var(--radius)*.55)}
+input,select,textarea{background:rgba(255,255,255,.55)!important;backdrop-filter:blur(8px);border-radius:calc(var(--radius)*.6)!important;border-color:rgba(255,255,255,.8)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+input:focus,select:focus,textarea:focus{border-color:var(--primary)!important}
+button.bg-nomzy,a.bg-nomzy{background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 85%,white),var(--primary));border-radius:calc(var(--radius)*.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 18px color-mix(in srgb,var(--primary) 40%,transparent)}
 .persp{perspective:1000px}
 .no-scrollbar::-webkit-scrollbar{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

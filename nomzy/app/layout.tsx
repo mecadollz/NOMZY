@@ -1,8 +1,12 @@
 import "./globals.css";
-import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-export const metadata: Metadata = { title: "NOMZY – Everything You Need, All in One Place.", description: "Nigeria's marketplace for phones, fashion, electronics and more." };
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (<html lang="en"><body><Header />{children}<Footer /></body></html>);
+import { getSettings } from "@/lib/settings-server";
+import { fontUrl, themeCss } from "@/lib/settings";
+export const dynamic = "force-dynamic";
+export async function generateMetadata() { const s = await getSettings(); return { title: `${s.siteName} – ${s.tagline}`, description: "Nigeria's marketplace for phones, fashion, electronics and more." }; }
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const s = await getSettings();
+  return (<html lang="en"><head><link rel="stylesheet" href={fontUrl(s.font)} /><style dangerouslySetInnerHTML={{ __html: themeCss(s) }} /></head>
+    <body><Header siteName={s.siteName} logoUrl={s.logoUrl} announcement={s.announcement} />{children}<Footer siteName={s.siteName} tagline={s.tagline} /></body></html>);
 }

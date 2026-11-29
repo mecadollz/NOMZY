@@ -6,14 +6,14 @@ const slides = [
  { t: "Fashion Week", s: "Senator sets, Ankara & sneakers from ₦9,900", e: "👗", c: "from-black to-neutral-700" },
  { t: "Home & Kitchen Fest", s: "Air fryers, blenders & more", e: "🍳", c: "from-nomzy-dark to-nomzy" },
 ];
-export default function Hero() {
+export default function Hero({ texts }: { texts?: { t: string; s: string }[] }) {
   const [i, setI] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const bg = useTransform(scrollYProgress, [0, 1], [0, 60]);
   const fg = useTransform(scrollYProgress, [0, 1], [0, -40]);
   useEffect(() => { const t = setInterval(() => setI((x) => (x + 1) % slides.length), 5000); return () => clearInterval(t); }, []);
-  const s = slides[i];
+  const base = slides[i]; const s = { ...base, t: texts?.[i]?.t || base.t, s: texts?.[i]?.s || base.s };
   return (<div ref={ref} className="mx-auto max-w-7xl px-3 pt-3"><div className={"relative h-56 overflow-hidden rounded-lg bg-gradient-to-r text-white sm:h-80 " + s.c}>
     <motion.div style={{ y: bg }} className="absolute -right-6 top-0 select-none text-[11rem] opacity-30 sm:text-[17rem]">{s.e}</motion.div>
     <motion.div style={{ y: fg }} key={i} initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} className="relative flex h-full flex-col justify-center gap-2 p-6 sm:p-12">

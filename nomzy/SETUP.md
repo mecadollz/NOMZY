@@ -9,3 +9,8 @@ ADMIN SETUP
 7. Run supabase/admin.sql in the SQL editor (after schema.sql). It creates products, categories, security rules and the product-images storage bucket.
 8. Create your account on /register, then in Supabase Table Editor > profiles set your row's role to admin.
 9. Log in, then open /admin.
+
+EMAIL CODES
+Supabase > Authentication > Email Templates > "Confirm sign up": replace the body with
+<h2>Your NOMZY verification code</h2><p>Enter this code to finish creating your account:</p><h1>{{ .Token }}</h1><p>It expires in one hour.</p>
+Also set up custom SMTP (Resend, Brevo...) under Authentication > Emails > SMTP Settings, because Supabase's built-in sender only allows a few emails per hour.

@@ -2,11 +2,10 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import Field from "@/components/Field";
-import GoogleButton from "@/components/GoogleButton";
 import { dobError, emailError, passwordError, phoneError } from "@/lib/validate";
 export default function Register() {
   const [f, setF] = useState({ name: "", email: "", phone: "", dob: "", gender: "", password: "", confirm: "", terms: false });
-  const [errs, setErrs] = useState<Record<string, string>>({}); const [busy, setBusy] = useState(false); const [msg, setMsg] = useState(""); const [top, setTop] = useState("");
+  const [errs, setErrs] = useState<Record<string, string>>({}); const [busy, setBusy] = useState(false); const [step, setStep] = useState<"form" | "code">("form"); const [code, setCode] = useState(""); const [vErr, setVErr] = useState(""); const [vBusy, setVBusy] = useState(false); const [note, setNote] = useState(""); const [top, setTop] = useState("");
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value });
   const submit = async (e: React.FormEvent) => { e.preventDefault(); setTop("");
     const v: Record<string, string> = { name: f.name.trim().length < 2 ? "Enter your full name" : "", email: emailError(f.email), phone: phoneError(f.phone), dob: dobError(f.dob),
@@ -15,11 +14,18 @@ export default function Register() {
     setBusy(true);
     const { error } = await supabase().auth.signUp({ email: f.email, password: f.password, options: { emailRedirectTo: location.origin + "/auth/callback",
       data: { full_name: f.name.trim(), phone: f.phone.replace(/\s/g, ""), dob: f.dob, gender: f.gender } } });
-    setBusy(false); if (error) setTop(error.message); else setMsg("Account created! Check your email and click the confirmation link to sign in."); };
-  if (msg) return <main className="mx-auto my-10 max-w-md rounded-lg bg-white p-6 text-center shadow"><h1 className="text-xl font-bold">Almost done 🎉</h1><p className="mt-2">{msg}</p></main>;
+    setBusy(false); if (error) setTop(error.message); else setStep("code"); };
+  const verify = async (e: React.FormEvent) => { e.preventDefault(); setVErr(""); setNote(""); if (!/^\d{6}$/.test(code.trim())) return setVErr("Enter the 6-digit code from your email");
+    setVBusy(true); const { error } = await supabase().auth.verifyOtp({ email: f.email, token: code.trim(), type: "signup" }); setVBusy(false);
+    if (error) setVErr("That code is wrong or has expired. Request a new one."); else location.href = "/"; };
+  const resend = async () => { setVErr(""); const { error } = await supabase().auth.resend({ type: "signup", email: f.email }); error ? setVErr(error.message) : setNote("A new code has been sent."); };
+  if (step === "code") return (<main className="mx-auto my-10 max-w-md rounded-lg bg-white p-6 shadow"><h1 className="text-xl font-bold">Verify your email</h1>
+    <p className="mt-2 text-sm text-gray-600">We sent a 6-digit code to <b>{f.email}</b>. Enter it below.</p>
+    <form onSubmit={verify} noValidate className="mt-4 space-y-3"><Field label="Verification code" inputMode="numeric" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} error={vErr} autoComplete="one-time-code" />
+      {note && <p className="text-sm text-green-700">{note}</p>}<button disabled={vBusy} className="w-full rounded bg-nomzy py-2 font-bold text-white disabled:opacity-60">{vBusy ? "Verifying…" : "Verify and continue"}</button></form>
+    <button onClick={resend} className="mt-3 text-sm text-nomzy">Resend code</button></main>);
   return (<main className="mx-auto my-8 max-w-md rounded-lg bg-white p-6 shadow"><h1 className="text-2xl font-bold">Create your NOMZY account</h1>
-    <div className="mt-4"><GoogleButton label="Sign up with Google" /></div><p className="my-3 text-center text-xs text-gray-500">or use your email</p>
-    <form onSubmit={submit} noValidate className="space-y-3">
+        <form onSubmit={submit} noValidate className="mt-4 space-y-3">
       <Field label="Full name" value={f.name} onChange={set("name")} error={errs.name} autoComplete="name" />
       <Field label="Email (Gmail or any)" type="email" value={f.email} onChange={set("email")} error={errs.email} autoComplete="email" />
       <Field label="Phone number" type="tel" value={f.phone} onChange={set("phone")} error={errs.phone} placeholder="0803 123 4567" autoComplete="tel" />

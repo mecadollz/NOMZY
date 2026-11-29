@@ -8,7 +8,8 @@ export async function middleware(req: NextRequest) {
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return NextResponse.redirect(new URL("/login", req.url));
   const { data: p } = await sb.from("profiles").select("role").eq("id", user.id).single();
-  if (p?.role !== "admin") return NextResponse.redirect(new URL("/", req.url));
+  const role = p?.role; if (role !== "admin" && role !== "staff") return NextResponse.redirect(new URL("/", req.url));
+  if (/^\/admin\/(studio|team)/.test(req.nextUrl.pathname) && role !== "admin") return NextResponse.redirect(new URL("/admin", req.url));
   return res;
 }
 export const config = { matcher: ["/admin/:path*"] };
