@@ -1,26 +1,29 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-const slides = [
- { t: "Black Friday Mega Deals", s: "Up to 60% off phones, TVs & laptops", e: "📱", c: "from-nomzy to-orange-300" },
- { t: "Fashion Week", s: "Senator sets, Ankara & sneakers from ₦9,900", e: "👗", c: "from-black to-neutral-700" },
- { t: "Home & Kitchen Fest", s: "Air fryers, blenders & more", e: "🍳", c: "from-nomzy-dark to-nomzy" },
-];
-export default function Hero({ texts, image }: { texts?: { t: string; s: string }[]; image?: string }) {
-  const [i, setI] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const bg = useTransform(scrollYProgress, [0, 1], [0, 60]);
-  const tilt = useTransform(scrollYProgress, [0, 1], [0, 14]);
-  const fg = useTransform(scrollYProgress, [0, 1], [0, -40]);
-  useEffect(() => { const t = setInterval(() => setI((x) => (x + 1) % slides.length), 5000); return () => clearInterval(t); }, []);
-  const base = slides[i]; const s = { ...base, t: texts?.[i]?.t || base.t, s: texts?.[i]?.s || base.s };
-  return (<div ref={ref} className="mx-auto max-w-7xl px-3 pt-3" style={{ perspective: 1100 }}><motion.div style={{ rotateX: tilt, transformOrigin: "top" }} className={"relative h-56 overflow-hidden rounded-lg bg-gradient-to-r text-white sm:h-80 " + s.c}>
-    {image && <motion.img style={{ y: bg }} src={image} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60" />}
-    <motion.div style={{ y: bg }} className="absolute -right-6 top-0 select-none text-[11rem] opacity-30 sm:text-[17rem]">{s.e}</motion.div>
-    <motion.div style={{ y: fg }} key={i} initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} className="relative flex h-full flex-col justify-center gap-2 p-6 sm:p-12">
-      <h1 className="text-2xl font-extrabold sm:text-5xl">{s.t}</h1><p className="sm:text-xl">{s.s}</p>
-      <a href="#flash" className="mt-2 w-fit rounded bg-white px-5 py-2 font-bold text-nomzy-ink">Shop now</a></motion.div>
-    <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">{slides.map((_, n) => <button key={n} aria-label={"Slide " + (n + 1)} onClick={() => setI(n)} className={"h-2 rounded-full " + (n === i ? "w-6 bg-white" : "w-2 bg-white/50")} />)}</div>
-  </motion.div></div>);
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import ProductVisual from "./ProductVisual";
+import { naira, pct } from "@/lib/format";
+import type { Product } from "@/lib/data";
+export default function Hero({ texts, image, deals }: { texts: { t: string; s: string }[]; image?: string; deals: Product[] }) {
+  const [i, setI] = useState(0); const ref = useRef<HTMLDivElement>(null); const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const tilt = useTransform(scrollYProgress, [0, 1], [0, 10]); const bg = useTransform(scrollYProgress, [0, 1], [0, 50]);
+  useEffect(() => { if (texts.length < 2) return; const t = setInterval(() => setI((x) => (x + 1) % texts.length), 6000); return () => clearInterval(t); }, [texts.length]);
+  const cur = texts[i] ?? texts[0];
+  return (<section ref={ref} className="mx-auto max-w-7xl px-3 pt-3" style={{ perspective: 1200 }}>
+    <motion.div style={{ rotateX: tilt, transformOrigin: "top" }} className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[var(--ink)] via-[#2a1a10] to-[var(--primary-dark)] text-white shadow-2xl">
+      {image && <motion.img style={{ y: bg }} src={image} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-45" />}
+      <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[var(--primary)] opacity-30 blur-3xl" />
+      <div className="relative grid gap-6 p-6 sm:p-10 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:p-14">
+        <div><p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/70">Marketplace</p>
+          <div className="mt-3 min-h-[8.5rem] sm:min-h-[11rem]"><AnimatePresence mode="wait"><motion.div key={i} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -18 }} transition={{ duration: 0.45 }}>
+            <h1 className="text-4xl font-black leading-[1.05] tracking-tight sm:text-6xl">{cur.t}</h1><p className="mt-3 max-w-md text-base text-white/80 sm:text-lg">{cur.s}</p></motion.div></AnimatePresence></div>
+          <div className="mt-4 flex flex-wrap items-center gap-3"><Link href="/categories" className="flex items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-[var(--ink)]">Shop now <ArrowRight size={18} /></Link><a href="#deals" className="rounded-full border border-white/40 px-6 py-3 font-semibold backdrop-blur">See today&apos;s deals</a></div>
+          {texts.length > 1 && <div className="mt-5 flex gap-2">{texts.map((_, n) => <button key={n} aria-label={`Slide ${n + 1}`} onClick={() => setI(n)} className={"h-1.5 rounded-full transition-all " + (n === i ? "w-8 bg-white" : "w-3 bg-white/40")} />)}</div>}</div>
+        {deals.length > 0 && <div className="grid grid-cols-2 gap-3">{deals.slice(0, 4).map((p, n) => (
+          <Link key={p.id} href={`/product/${p.id}`} className={"rounded-2xl border border-white/25 bg-white/15 p-2.5 backdrop-blur-xl transition hover:bg-white/25 " + (n % 2 ? "translate-y-4" : "")}>
+            <ProductVisual image={p.image} category={p.category} name={p.name} className="h-24 w-full rounded-xl sm:h-28" size={32} />
+            <p className="mt-2 line-clamp-1 text-sm font-medium">{p.name}</p><p className="flex items-center gap-2 text-sm"><b>{naira(p.price)}</b><span className="rounded-full bg-[var(--primary)] px-1.5 text-[10px] font-bold">-{pct(p.orig, p.price)}%</span></p></Link>))}</div>}
+      </div></motion.div></section>);
 }
