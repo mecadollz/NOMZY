@@ -31,3 +31,4 @@ button.bg-nomzy,a.bg-nomzy{background:linear-gradient(180deg,color-mix(in srgb,v
 .logo-bob{display:inline-block;animation:bob 2.8s ease-in-out infinite;text-shadow:0 0 20px color-mix(in srgb,var(--primary) 85%,transparent)}
 .splash-failsafe{animation:splashOut .5s ease 9s forwards}
 .splash-drift{animation:drift 7s ease-in-out infinite}
+.nz-bob{display:inline-block;animation:bob 2.8s ease-in-out infinite;text-shadow:0 0 20px color-mix(in srgb,var(--primary) 85%,transparent)}
