@@ -25,3 +25,9 @@ button.bg-nomzy,a.bg-nomzy{background:linear-gradient(180deg,color-mix(in srgb,v
 .otp-box:focus{outline:none;border-color:var(--primary)!important;transform:translateY(-4px) scale(1.07);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 30%,transparent),0 0 26px var(--primary)}
 .otp-box.filled{border-color:var(--primary)!important;animation:pop .25s ease-out;box-shadow:0 0 14px color-mix(in srgb,var(--primary) 60%,transparent)}
 @media (max-width:380px){.otp-box{width:2.3rem;height:3rem;font-size:1.4rem}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes splashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-24px)}}
+.logo-bob{display:inline-block;animation:bob 2.8s ease-in-out infinite;text-shadow:0 0 20px color-mix(in srgb,var(--primary) 85%,transparent)}
+.splash-failsafe{animation:splashOut .5s ease 9s forwards}
+.splash-drift{animation:drift 7s ease-in-out infinite}

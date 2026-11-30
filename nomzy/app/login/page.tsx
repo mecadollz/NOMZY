@@ -10,7 +10,7 @@ export default function Login() {
     const { data: { user } } = await supabase().auth.getUser(); const { data: p } = await supabase().from("profiles").select("role").eq("id", user!.id).single();
     location.href = p?.role === "admin" || p?.role === "staff" ? "/admin" : "/"; };
   const reset = async () => { if (emailError(email)) return setErr("Enter your email first"); await supabase().auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/auth/callback" }); setErr("If that email exists, a reset link has been sent."); };
-  return (<main className="mx-auto my-8 max-w-md rounded-lg bg-white p-6 shadow"><h1 className="text-2xl font-bold">Welcome back</h1>
+  return (<main className="bg-white w-full max-w-md rounded-lg p-6"><h1 className="text-2xl font-bold">Welcome back</h1>
         <form onSubmit={submit} noValidate className="mt-4 space-y-3"><Field label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
       <Field label="Password" type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="current-password" />
       {err && <p role="alert" className="text-sm text-red-600">{err}</p>}

@@ -1,8 +1,8 @@
-export type Settings = { siteName: string; tagline: string; announcement: string; logoUrl: string; heroImage: string; whatsapp: string; primary: string; ink: string; soft: string; font: string;
+export type Settings = { siteName: string; tagline: string; announcement: string; authTitle: string; authText: string; logoUrl: string; heroImage: string; whatsapp: string; splash: number; primary: string; ink: string; soft: string; font: string;
   radius: number; blur: number; glass: number; sections: { flash: boolean; categories: boolean; recommended: boolean; top: boolean }; hero: { t: string; s: string }[] };
 export const fonts = ["Inter", "Poppins", "Montserrat", "DM Sans", "Plus Jakarta Sans", "Playfair Display", "Nunito", "Outfit"];
 export const defaults: Settings = { siteName: "NOMZY", tagline: "Everything You Need, All in One Place.", announcement: "🚚 Free delivery on orders over ₦50,000 · Use code NOMZY10",
-  logoUrl: "", heroImage: "", whatsapp: "08137311617", primary: "#F68B1E", ink: "#111111", soft: "#FFF4E6", font: "Inter", radius: 20, blur: 24, glass: 55,
+  authTitle: "Everything you need, all in one place.", authText: "Create your free account to browse the marketplace, save your favourites and order with confidence.", logoUrl: "", heroImage: "", whatsapp: "08137311617", splash: 4, primary: "#F68B1E", ink: "#111111", soft: "#FFF4E6", font: "Inter", radius: 20, blur: 24, glass: 55,
   sections: { flash: true, categories: true, recommended: true, top: true },
   hero: [{ t: "Black Friday Mega Deals", s: "Up to 60% off phones, TVs & laptops" }, { t: "Fashion Week", s: "Senator sets, Ankara & sneakers from ₦9,900" }, { t: "Home & Kitchen Fest", s: "Air fryers, blenders & more" }] };
 export const merge = (raw: any): Settings => ({ ...defaults, ...(raw ?? {}), sections: { ...defaults.sections, ...(raw?.sections ?? {}) }, hero: Array.isArray(raw?.hero) && raw.hero.length ? raw.hero : defaults.hero });
