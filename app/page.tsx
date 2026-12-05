@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import ProductRail from "@/components/ProductRail";
 import Reveal from "@/components/Reveal";
 import RecentlyViewed from "@/components/RecentlyViewed";
+import PromoBanners from "@/components/PromoBanners";
 import { categories } from "@/lib/data";
 import { iconFor } from "@/lib/icons";
 import { getAll } from "@/lib/products";
@@ -21,6 +22,7 @@ export default async function Home() {
       <div className="no-scrollbar mt-3 flex gap-3 overflow-x-auto pb-2 lg:grid lg:grid-cols-7 lg:overflow-visible">{categories.map((c) => { const I = iconFor(c.slug); return (
         <Link key={c.slug} href={"/category/" + c.slug} className="bg-white group flex w-28 shrink-0 flex-col items-center gap-2 rounded-2xl p-3 text-center text-xs font-semibold transition hover:-translate-y-1 lg:w-auto"><span className="flex h-12 w-12 items-center justify-center rounded-full bg-nomzy text-white transition group-hover:scale-110"><I size={22} /></span>{c.name}</Link>); })}</div></Reveal>}
     <div className="mx-auto mt-6 grid max-w-7xl gap-3 px-3 sm:grid-cols-3">{trust.map(([I, t, d]) => <div key={t} className="bg-white flex items-center gap-3 rounded-2xl p-4"><I className="shrink-0 text-nomzy" size={26} /><div><p className="font-bold">{t}</p><p className="text-xs text-gray-600">{d}</p></div></div>)}</div>
+    <PromoBanners />
     {all.length === 0 && <div className="mx-auto mt-8 max-w-xl px-3"><div className="bg-white rounded-lg p-8 text-center"><h2 className="text-xl font-bold">Our shelves are being stocked</h2><p className="mt-1 text-sm text-gray-600">New products are on the way. Please check back shortly.</p></div></div>}
     {s.sections.flash && deals.length > 0 && <div id="deals" className="scroll-mt-32"><ProductRail title="Today's deals" accent items={deals} /></div>}
     {s.sections.recommended && all.length > 0 && <div id="new" className="scroll-mt-32"><ProductRail title="New arrivals" items={all.slice(0, 10)} /></div>}
