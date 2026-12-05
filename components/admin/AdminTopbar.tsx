@@ -1,8 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
-import Dock from "@/components/Dock";
+import { useRouter } from "next/navigation";
 import { LayoutDashboard, Menu, Package, Search, ShoppingBag } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 type Res = { key: string; kind: string; label: string; sub: string; href: string };
@@ -25,7 +24,7 @@ export function AdminTopbar() {
         {!res.length && <li className="px-3 py-4 text-center text-sm text-gray-600">{busy ? "Searching…" : q.trim().length < 2 ? "Start typing to search." : "No matches."}</li>}</ul></div></div>}</>);
 }
 export function AdminTabBar() {
-  const path = usePathname(); const on = (h: string) => (h === "/admin" ? path === "/admin" : path.startsWith(h));
-  return <Dock dark className="lg:hidden" items={[{ key: "h", label: "Home", icon: LayoutDashboard, href: "/admin", active: on("/admin") }, { key: "o", label: "Orders", icon: ShoppingBag, href: "/admin/orders", active: on("/admin/orders") }, { key: "p", label: "Products", icon: Package, href: "/admin/products", active: on("/admin/products") },
-    { key: "s", label: "Search", icon: Search, onClick: () => window.dispatchEvent(new Event("admin-search")) }, { key: "m", label: "Menu", icon: Menu, onClick: () => window.dispatchEvent(new Event("admin-menu")) }]} />;
+  const tabs: [string, React.ReactNode, string | null][] = [["Home", <LayoutDashboard key="h" size={20} />, "/admin"], ["Orders", <ShoppingBag key="o" size={20} />, "/admin/orders"], ["Products", <Package key="p" size={20} />, "/admin/products"], ["Search", <Search key="s" size={20} />, null], ["Menu", <Menu key="m" size={20} />, null]];
+  return (<nav aria-label="Admin" className="glass-dark fixed inset-x-3 bottom-3 z-40 flex justify-around rounded-3xl px-1 py-2 text-[11px] text-gray-200 lg:hidden" style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}>
+    {tabs.map(([label, icon, href]) => href ? <Link key={label} href={href} className="flex w-16 flex-col items-center gap-0.5 py-1">{icon}{label}</Link> : <button key={label} onClick={() => window.dispatchEvent(new Event(label === "Search" ? "admin-search" : "admin-menu"))} className="flex w-16 flex-col items-center gap-0.5 py-1">{icon}{label}</button>)}</nav>);
 }

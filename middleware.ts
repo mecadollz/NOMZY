@@ -11,7 +11,7 @@ export async function middleware(req: NextRequest) {
   if (user && (path === "/login" || path === "/register")) return NextResponse.redirect(new URL("/", req.url));
   if (user && path.startsWith("/admin")) { const { data: p } = await sb.from("profiles").select("role").eq("id", user.id).single(); const role = p?.role;
     if (role !== "admin" && role !== "staff") return NextResponse.redirect(new URL("/", req.url));
-    if (/^\/admin\/(studio|team|delivery|coupons|analytics|banners|customers|activity|payments|announcements)/.test(path) && role !== "admin") return NextResponse.redirect(new URL("/admin", req.url)); }
+    if (/^\/admin\/(studio|team|delivery|coupons|analytics|banners|customers|activity)/.test(path) && role !== "admin") return NextResponse.redirect(new URL("/admin", req.url)); }
   return res;
 }
 export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\..*).*)"] };

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Palette, Package, PlusCircle, Tags, ShoppingBag, Boxes, Users, Star, Ticket, Image as ImageIcon, CreditCard, Truck, BarChart3, LifeBuoy, History, Megaphone, Menu, X, ExternalLink, LogOut, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, Palette, Package, PlusCircle, Tags, ShoppingBag, Boxes, Users, Star, Ticket, Image as ImageIcon, CreditCard, Truck, BarChart3, LifeBuoy, History, Menu, X, ExternalLink, LogOut, type LucideIcon } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 type Badge = "orders" | "reviews" | "requests" | "stock";
 type Item = { label: string; href?: string; icon: LucideIcon; adminOnly?: boolean; badge?: Badge };
@@ -10,8 +10,8 @@ const groups: { title: string; items: Item[] }[] = [
   { title: "Overview", items: [{ label: "Dashboard", href: "/admin", icon: LayoutDashboard }, { label: "Analytics", href: "/admin/analytics", icon: BarChart3, adminOnly: true }] },
   { title: "Catalogue", items: [{ label: "Products", href: "/admin/products", icon: Package }, { label: "Add new product", href: "/admin/products/new", icon: PlusCircle }, { label: "Categories", href: "/admin/categories", icon: Tags }, { label: "Inventory", href: "/admin/inventory", icon: Boxes, badge: "stock" }] },
   { title: "Sales", items: [{ label: "Orders", href: "/admin/orders", icon: ShoppingBag, badge: "orders" }, { label: "Return & cancel requests", href: "/admin/requests", icon: LifeBuoy, badge: "requests" }, { label: "Reviews", href: "/admin/reviews", icon: Star, badge: "reviews" },
-    { label: "Coupons & discounts", href: "/admin/coupons", icon: Ticket, adminOnly: true }, { label: "Delivery fees", href: "/admin/delivery", icon: Truck, adminOnly: true }, { label: "Payments", href: "/admin/payments", icon: CreditCard, adminOnly: true }] },
-  { title: "Website", items: [{ label: "Studio", href: "/admin/studio", icon: Palette, adminOnly: true }, { label: "Banners & promotions", href: "/admin/banners", icon: ImageIcon, adminOnly: true }, { label: "Team & customers", href: "/admin/team", icon: Users, adminOnly: true }, { label: "Announcements", href: "/admin/announcements", icon: Megaphone, adminOnly: true }, { label: "Activity log", href: "/admin/activity", icon: History, adminOnly: true }] }];
+    { label: "Coupons & discounts", href: "/admin/coupons", icon: Ticket, adminOnly: true }, { label: "Delivery fees", href: "/admin/delivery", icon: Truck, adminOnly: true }, { label: "Payments", icon: CreditCard }] },
+  { title: "Website", items: [{ label: "Studio", href: "/admin/studio", icon: Palette, adminOnly: true }, { label: "Banners & promotions", href: "/admin/banners", icon: ImageIcon, adminOnly: true }, { label: "Team & customers", href: "/admin/team", icon: Users, adminOnly: true }, { label: "Activity log", href: "/admin/activity", icon: History, adminOnly: true }] }];
 export default function AdminSidebar() {
   const path = usePathname(); const [open, setOpen] = useState(false); const [role, setRole] = useState(""); const [counts, setCounts] = useState<Record<Badge, number>>({ orders: 0, reviews: 0, requests: 0, stock: 0 });
   useEffect(() => { (async () => { const sb = supabase(); const { data: { user } } = await sb.auth.getUser(); if (!user) return; const { data } = await sb.from("profiles").select("role").eq("id", user.id).single(); setRole(data?.role ?? ""); })(); }, []);
